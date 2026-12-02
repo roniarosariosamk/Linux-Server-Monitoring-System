@@ -1,0 +1,19 @@
+# Credentials and environment files
+.env
+.env.*
+email.conf
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary test files
+monitor_test.sh
