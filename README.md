@@ -1,33 +1,40 @@
-# Linux Server Monitoring System
+# 🖥️ Linux Server Monitoring System
 
-An automated Linux server monitoring and alerting solution built using Bash scripting and Python. It monitors system resources, records monitoring reports, and sends email notifications when resource usage exceeds configured thresholds.
+<p align="center">   <strong>An Automated Linux Monitoring and Email Alerting Solution</strong>   <br>   Built using Bash, Python, Cron and Gmail SMTP. </p>
 
-## Project Overview
+<p align="center">   <img src="screenshots/project-architecture.png" width="850" alt="Project Architecture"> </p>
 
-This project demonstrates practical Linux administration and DevOps automation through scheduled resource monitoring, threshold-based alerts, logging, and email notifications.
+## 📌 Project Overview
 
-## Features
+Linux Server Monitoring System is an automated monitoring and alerting solution that tracks system resource utilization, records monitoring reports, and sends email notifications when resource usage exceeds configured thresholds.
 
-- Server hostname, date, and uptime monitoring.
-- Memory usage monitoring.
-- CPU usage monitoring.
-- Disk usage monitoring for selected mount points.
-- Configurable resource alert thresholds.
-- Timestamped monitoring logs.
-- Automated execution using Cron.
-- Gmail email notifications through Python SMTP.
-- Secure credential management using environment variables.
+This project demonstrates practical Linux administration, Bash scripting, Python integration, scheduled automation, and system monitoring.
 
-## Technology Stack
+## ✨ Key Features
 
-- Operating System: Ubuntu Linux (WSL)
-- Scripting: Bash
-- Programming: Python 3
-- Email: Gmail SMTP
-- Automation: Cron
-- Version Control: Git and GitHub
+- 🖥️ Server hostname, date and uptime monitoring.
+- 🧠 Memory utilization monitoring.
+- ⚙️ CPU utilization monitoring.
+- 💾 Disk utilization monitoring.
+- 🚨 Threshold-based warning detection.
+- 📧 Automated email alerts using Gmail SMTP.
+- 📝 Timestamped monitoring logs.
+- ⏰ Automated execution using Cron.
+- 🔐 Protected email credentials using environment variables.
 
-## Project Structure
+## 🛠️ Technology Stack
+
+| Technology   | Purpose                   |
+| ------------ | ------------------------- |
+| Ubuntu Linux | Operating environment     |
+| Bash         | Monitoring automation     |
+| Python 3     | Email notification system |
+| Gmail SMTP   | Email delivery            |
+| Cron         | Scheduled execution       |
+| Git          | Version control           |
+| GitHub       | Source code hosting       |
+
+## 🏗️ Project Structure
 
 ```text
 server-monitoring/
@@ -36,31 +43,78 @@ server-monitoring/
 ├── email_test.py
 ├── email_integration_test.sh
 ├── monitor_backup.sh
+├── screenshots/
+│   ├── project-architecture.png
+│   ├── server-monitoring-output.png
+│   ├── email-alert-memory.png
+│   ├── email-alert-cpu.png
+│   └── email-alert-disk.png
 ├── .gitignore
 └── README.md
 ```
 
-## Monitoring Thresholds
+## 📊 Monitoring Thresholds
 
-| Resource | Alert Threshold |
-|---|---:|
-| Memory | 80% |
-| CPU | 80% |
-| Disk | 80% |
+| Resource | Threshold |
+| -------- | --------: |
+| Memory   |       80% |
+| CPU      |       80% |
+| Disk     |       80% |
 
-## How It Works
+## 🔄 How It Works
 
-1. Cron executes the monitoring script every five minutes.
-2. The Bash script collects system resource information.
+1. Cron triggers `monitor.sh` every five minutes.
+2. Bash collects system information and resource utilization.
 3. Resource usage is compared against configured thresholds.
 4. Monitoring reports and warnings are recorded in log files.
-5. Python sends email notifications when a threshold is exceeded.
+5. When a threshold is exceeded, Bash invokes the Python alert script.
+6. Python connects to Gmail SMTP and sends an email notification.
 
-## Email Configuration
+## 📸 Project Screenshots
 
-Email credentials are stored outside the project directory in a protected configuration file.
+### 1. Server Monitoring Output
 
-Example configuration:
+![Server Monitoring Output](screenshots/server-monitoring-output.png)
+
+### 2. Memory Warning Email
+
+![Memory Warning Email](screenshots/email-alert-memory.png)
+
+### 3. CPU Warning Email
+
+![CPU Warning Email](screenshots/email-alert-cpu.png)
+
+### 4. Disk Warning Email
+
+![Disk Warning Email](screenshots/email-alert-disk.png)
+
+## 🚀 Installation and Execution
+
+### Prerequisites
+
+- Ubuntu Linux
+- Bash
+- Python 3
+- Gmail account with an App Password
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/roniarosariosamk/Linux-Server-Monitoring-System.git
+
+cd Linux-Server-Monitoring-System
+```
+
+### Configure Email Credentials
+
+Create the configuration directory:
+
+```bash
+mkdir -p ~/.config/server-monitoring
+nano ~/.config/server-monitoring/email.conf
+```
+
+Add your own credentials:
 
 ```bash
 export SENDER_EMAIL="your-email@gmail.com"
@@ -68,65 +122,78 @@ export APP_PASSWORD="your-gmail-app-password"
 export ALERT_EMAIL="receiver@gmail.com"
 ```
 
-Protect the configuration file:
+Protect the credentials:
 
 ```bash
 chmod 600 ~/.config/server-monitoring/email.conf
 ```
 
-Never upload credentials or application passwords to GitHub.
+**Security:** Never commit your actual email credentials or Gmail App Password to GitHub.
 
-## Run the Monitoring Script
+### Run the Monitoring Script
 
 ```bash
 chmod +x monitor.sh
 ./monitor.sh
 ```
 
-## Cron Automation
+### Configure Cron Automation
 
-The monitoring script is scheduled to execute every five minutes:
+Edit the Cron schedule:
+
+```bash
+crontab -e
+```
+
+Add:
 
 ```cron
 */5 * * * * /bin/bash /home/karoubuntu/Linux-Practice/server-monitoring/monitor.sh
 ```
 
-## Testing
+The script will execute every five minutes while the Linux environment is running.
 
-The following scenarios were tested:
+## 🧪 Testing and Validation
 
-- Normal resource usage.
-- High memory usage alert.
-- High CPU usage alert.
-- High disk usage alert.
-- Email notification delivery.
+The following scenarios were successfully tested:
+
+- Normal resource monitoring.
+- Memory threshold warning.
+- CPU threshold warning.
+- Disk threshold warning.
+- Gmail email notification delivery.
 - Bash and Python integration.
 - Production threshold verification.
 
-All simulated alert tests were successful.
+All simulated alert tests successfully triggered the expected email notifications.
 
-## Learning Outcomes
+## 📚 Key Learning Outcomes
 
-- Linux command-line fundamentals.
+- Linux administration and command-line operations.
 - Bash scripting and automation.
-- Resource monitoring and threshold detection.
-- Linux permissions and secure configuration.
-- Cron job scheduling.
-- Python SMTP email integration.
-- Git version control.
+- Resource utilization monitoring.
+- Conditional statements and functions.
+- Linux file permissions.
+- Cron scheduling.
+- Python SMTP integration.
+- Secure credential management.
+- Git and GitHub workflow.
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- Dashboard for monitoring system resources.
-- Historical monitoring reports and graphs.
-- Configurable alert thresholds.
-- Support for monitoring remote Linux servers.
+- Real-time monitoring dashboard.
+- Historical performance analytics.
+- Configurable thresholds.
+- Remote Linux server monitoring.
 - Docker-based deployment.
+- Cloud monitoring integration.
 
-## Author
+## 👩‍💻 Author
 
-Ronia Rosario Sam K
+**Ronia Rosario Sam K**
 
 B.Tech — Artificial Intelligence & Data Science
 
 Aspiring Cloud / DevOps Engineer
+
+[GitHub](https://github.com/roniarosariosamk)
