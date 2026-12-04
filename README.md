@@ -156,13 +156,24 @@ flowchart TD
 
 ### EC2 Security Configuration
 
-The EC2 security group was configured to control inbound network access.
+The EC2 security group was configured using the principle of least privilege to restrict inbound network access.
 
-- SSH access uses restricted sources rather than unrestricted internet access.
-- TCP port 22 is used for SSH connectivity.
-- AWS EC2 Instance Connect access uses the appropriate AWS-managed prefix list.
+| Setting | Configuration |
+|---|---|
+| Security Group | launch-wizard-1 |
+| Protocol | TCP |
+| Port | 22 (SSH) |
+| Source | AWS-managed EC2 Instance Connect prefix list |
+| Prefix List ID | `pl-0e1bc5673b8a57acc` |
+| Connection Method | AWS Console – EC2 Instance Connect |
+
+**Security measures:**
+- SSH access is restricted to the AWS-managed EC2 Instance Connect prefix list.
+- Unnecessary IPv6 SSH access was removed.
+- No unrestricted SSH access (`0.0.0.0/0`) is configured.
+- The configuration follows the principle of least privilege.
 - Email credentials are stored outside the Git repository.
-- No Gmail App Password is included in the project source code.
+- Gmail App Passwords are never committed to GitHub.
 
 ### AWS Cron Automation
 
