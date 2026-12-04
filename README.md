@@ -98,6 +98,29 @@ server-monitoring/
 
 ![Disk Warning Email](screenshots/email-alert-disk.png)
 
+## ☁️ AWS EC2 Deployment Screenshots
+
+The Linux Server Monitoring System was successfully deployed and tested on an AWS EC2 Ubuntu instance.
+
+### 1. AWS EC2 Instance Details
+
+![AWS EC2 Instance Details](screenshots/aws/aws-ec2-instance-details.png)
+
+### 2. Live Server Monitoring on AWS
+
+![AWS Server Monitoring Output](screenshots/aws/aws-server-monitoring-output.png)
+
+### 3. Cron Job Configuration
+
+![AWS Cron Schedule](screenshots/aws/aws-cron-schedule.png)
+
+### 4. Automated Cron Execution Logs
+
+![AWS Cron Execution Logs](screenshots/aws/aws-cron-execution-logs.png)
+
+### 5. AWS Email Alert Integration
+
+![AWS Email Alert](screenshots/aws/aws-email-alert.png)
 ## ☁️ AWS EC2 Deployment
 
 The monitoring system was deployed on an AWS EC2 Ubuntu instance to demonstrate real-world cloud server monitoring.
