@@ -1,14 +1,22 @@
 # 🖥️ Linux Server Monitoring System
 
-<p align="center">   <strong>An Automated Linux Monitoring and Email Alerting Solution</strong>   <br>   Built using Bash, Python, Cron and Gmail SMTP. </p>
+<p align="center">
+  <strong>An Automated Linux Monitoring and Email Alerting Solution</strong>
+  <br>
+  Built using Bash, Python, Cron, Gmail SMTP and AWS EC2.
+</p>
 
-<p align="center">   <img src="screenshots/project-architecture.png" width="850" alt="Project Architecture"> </p>
+<p align="center">
+  <img src="screenshots/project-architecture.png" width="850" alt="Project Architecture">
+</p>
 
 ## 📌 Project Overview
 
 Linux Server Monitoring System is an automated monitoring and alerting solution that tracks system resource utilization, records monitoring reports, and sends email notifications when resource usage exceeds configured thresholds.
 
-This project demonstrates practical Linux administration, Bash scripting, Python integration, scheduled automation, and system monitoring.
+The project was initially developed and tested in Ubuntu Linux using WSL and subsequently deployed on an AWS EC2 Ubuntu server.
+
+It demonstrates practical Linux administration, Bash scripting, Python integration, scheduled automation, cloud deployment and infrastructure monitoring.
 
 ## ✨ Key Features
 
@@ -20,19 +28,21 @@ This project demonstrates practical Linux administration, Bash scripting, Python
 - 📧 Automated email alerts using Gmail SMTP.
 - 📝 Timestamped monitoring logs.
 - ⏰ Automated execution using Cron.
-- 🔐 Protected email credentials using environment variables.
+- 🔐 Protected email credentials.
+- ☁️ Deployment on AWS EC2 Ubuntu.
 
 ## 🛠️ Technology Stack
 
-| Technology   | Purpose                   |
-| ------------ | ------------------------- |
-| Ubuntu Linux | Operating environment     |
-| Bash         | Monitoring automation     |
-| Python 3     | Email notification system |
-| Gmail SMTP   | Email delivery            |
-| Cron         | Scheduled execution       |
-| Git          | Version control           |
-| GitHub       | Source code hosting       |
+| Technology | Purpose |
+|---|---|
+| Ubuntu Linux | Operating environment |
+| Bash | Monitoring automation |
+| Python 3 | Email notification system |
+| Gmail SMTP | Email delivery |
+| Cron | Scheduled execution |
+| Git | Version control |
+| GitHub | Source code hosting |
+| AWS EC2 | Cloud server deployment |
 
 ## 🏗️ Project Structure
 
@@ -56,10 +66,10 @@ server-monitoring/
 ## 📊 Monitoring Thresholds
 
 | Resource | Threshold |
-| -------- | --------: |
-| Memory   |       80% |
-| CPU      |       80% |
-| Disk     |       80% |
+|---|---:|
+| Memory | 80% |
+| CPU | 80% |
+| Disk | 80% |
 
 ## 🔄 How It Works
 
@@ -88,70 +98,140 @@ server-monitoring/
 
 ![Disk Warning Email](screenshots/email-alert-disk.png)
 
-## 🚀 Installation and Execution
+## ☁️ AWS EC2 Deployment
 
-### Prerequisites
+The monitoring system was deployed on an AWS EC2 Ubuntu instance to demonstrate real-world cloud server monitoring.
 
-- Ubuntu Linux
-- Bash
-- Python 3
-- Gmail account with an App Password
+### AWS Infrastructure Details
 
-### Clone the Repository
+| Component | Configuration |
+|---|---|
+| Cloud Provider | Amazon Web Services |
+| Service | Amazon EC2 |
+| Operating System | Ubuntu Server 26.04 LTS |
+| Instance Type | t3.micro |
+| AWS Region | Asia Pacific (Sydney) |
+| Region Code | ap-southeast-2 |
+| Root Storage | 8 GiB gp3 EBS |
+| Monitoring | Bash and Python |
+| Automation | Cron |
 
-```bash
-git clone https://github.com/roniarosariosamk/Linux-Server-Monitoring-System.git
+### AWS Architecture
 
-cd Linux-Server-Monitoring-System
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[AWS EC2 Ubuntu Instance]
+
+    C --> D[Bash Monitoring Script]
+    D --> E[CPU Monitoring]
+    D --> F[Memory Monitoring]
+    D --> G[Disk Monitoring]
+
+    E --> H[Threshold Validation]
+    F --> H
+    G --> H
+
+    H --> I[Monitoring Logs]
+    H --> J[Python Email Alert Script]
+
+    J --> K[Gmail SMTP]
+    K --> L[Email Notification]
+
+    M[Cron Scheduler] --> D
 ```
 
-### Configure Email Credentials
+### Deployment Steps
 
-Create the configuration directory:
+1. Created an Ubuntu EC2 instance in AWS.
+2. Connected to the instance using EC2 Instance Connect.
+3. Installed Git.
+4. Cloned the GitHub repository.
+5. Adapted the monitoring script for the EC2 Linux environment.
+6. Configured protected email credentials.
+7. Tested email notification delivery.
+8. Executed the monitoring script.
+9. Configured Cron for automatic execution every five minutes.
+10. Verified scheduled execution through Cron system logs.
 
-```bash
-mkdir -p ~/.config/server-monitoring
-nano ~/.config/server-monitoring/email.conf
+### EC2 Security Configuration
+
+The EC2 security group was configured to control inbound network access.
+
+- SSH access uses restricted sources rather than unrestricted internet access.
+- TCP port 22 is used for SSH connectivity.
+- AWS EC2 Instance Connect access uses the appropriate AWS-managed prefix list.
+- Email credentials are stored outside the Git repository.
+- No Gmail App Password is included in the project source code.
+
+### AWS Cron Automation
+
+The EC2 monitoring script is scheduled using Cron.
+
+Cron configuration:
+
+```cron
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/5 * * * * /bin/bash /home/ubuntu/Linux-Server-Monitoring-System/monitor.sh
 ```
 
-Add your own credentials:
+This executes the monitoring script every five minutes.
+
+To verify the schedule:
 
 ```bash
-export SENDER_EMAIL="your-email@gmail.com"
-export APP_PASSWORD="your-gmail-app-password"
-export ALERT_EMAIL="receiver@gmail.com"
+crontab -l
 ```
 
-Protect the credentials:
+To inspect Cron execution logs:
+
+```bash
+sudo journalctl -t CRON --since "30 minutes ago" --no-pager
+```
+
+To inspect monitoring reports:
+
+```bash
+tail -n 30 logs/server-monitor.log
+```
+
+### AWS Email Alert Configuration
+
+Email credentials are stored separately from the application.
+
+Configuration location:
+
+```text
+~/.config/server-monitoring/email.conf
+```
+
+Protect the configuration file:
 
 ```bash
 chmod 600 ~/.config/server-monitoring/email.conf
 ```
 
-**Security:** Never commit your actual email credentials or Gmail App Password to GitHub.
+The Python alert script uses Gmail SMTP to send notifications when monitoring thresholds are exceeded.
 
-### Run the Monitoring Script
+### EC2 Instance Management
 
-```bash
-chmod +x monitor.sh
-./monitor.sh
-```
+The EC2 instance can be managed through the AWS Management Console.
 
-### Configure Cron Automation
+**To start the instance:**
 
-Edit the Cron schedule:
+1. Open the AWS EC2 console.
+2. Select the `linux-server-monitor` instance.
+3. Choose Instance state.
+4. Select Start instance.
 
-```bash
-crontab -e
-```
+**To stop the instance:**
 
-Add:
+1. Open the AWS EC2 console.
+2. Select the `linux-server-monitor` instance.
+3. Choose Instance state.
+4. Select Stop instance.
 
-```cron
-*/5 * * * * /bin/bash /home/karoubuntu/Linux-Practice/server-monitoring/monitor.sh
-```
-
-The script will execute every five minutes while the Linux environment is running.
+Stopping the instance preserves its attached EBS storage, but storage charges may continue. The public IPv4 address may change after restarting.
 
 ## 🧪 Testing and Validation
 
@@ -164,8 +244,9 @@ The following scenarios were successfully tested:
 - Gmail email notification delivery.
 - Bash and Python integration.
 - Production threshold verification.
-
-All simulated alert tests successfully triggered the expected email notifications.
+- AWS EC2 monitoring execution.
+- Cron-based automatic execution.
+- Cron execution verification through system logs.
 
 ## 📚 Key Learning Outcomes
 
@@ -178,15 +259,21 @@ All simulated alert tests successfully triggered the expected email notification
 - Python SMTP integration.
 - Secure credential management.
 - Git and GitHub workflow.
+- AWS EC2 deployment.
+- Cloud server administration.
+- Automated infrastructure monitoring.
 
 ## 🔮 Future Improvements
 
+- AWS CloudWatch integration.
+- CloudWatch alarms and dashboards.
+- Amazon SNS notifications.
 - Real-time monitoring dashboard.
 - Historical performance analytics.
-- Configurable thresholds.
+- Configurable monitoring thresholds.
 - Remote Linux server monitoring.
 - Docker-based deployment.
-- Cloud monitoring integration.
+- Infrastructure as Code using Terraform.
 
 ## 👩‍💻 Author
 
